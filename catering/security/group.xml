@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record model="res.groups" id="catering_group_sales">
+            <field name="name">Sales Coordinator</field>
+        </record>
+        <record model="res.groups" id="catering_group_kitchenn">
+            <field name="name">Kitchenn Supervisor</field>
+        </record>
+        <record model="res.groups" id="catering_group_delivery">
+            <field name="name">Delivery Staff </field>
+        </record>                                                                                                               
+        <record model="res.groups" id="group_delivery">
+            <field name="name">Delivery Employee </field>
+        </record>
+        <record model="res.groups" id="catering_group_manager">
+            <field name="name">Operations Manager </field>
+            <field name="implied_ids" eval="[(4,ref('catering_group_sales')),(4,ref('catering_group_kitchenn')),(4,ref('catering_group_delivery'))]" />
+        </record>
+
+    </data>
+</odoo>

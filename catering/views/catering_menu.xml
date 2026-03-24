@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_catering_root" name="Catering Management"/>
+    <menuitem id="menu_orders" name="Orders" parent="menu_catering_root" action="action_catering_orders"/>
+    <menuitem id="menu_catering_orders" name="Catering Orders" parent="menu_orders" action="action_catering_orders"/>
+    <menuitem id="menu_conf" name="configuration" parent="menu_catering_root"/>
+    <menuitem id="menu_item" name="Menu Items" parent="menu_conf" action="action_catering_items"/>
+    <menuitem id="menu_report" name="Reporting" parent="menu_catering_root" />
+
+    
+</odoo>

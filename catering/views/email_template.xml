@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <record id="email_template_order_confirm" model="mail.template">
+       <field name="name">Order Confirm Email</field>
+       <field name="model_id" ref="catering.model_catering_orders"/>
+       <field name="subject">Order Confirmed</field>
+       <field name="email_from">noreply@gmail.com</field>
+       <field name="email_to">{{object.customer_id.email}}</field>
+       <field name="body_html" type="html">
+               <p>Hi   </p> 
+               <p>This is to Inform You That Your Order Will Be Delivered Today!!</p>
+               <p><strong>THANK YOU</strong></p>
+               <br/>
+               <p>Thank You<br/></p>
+       </field>
+   </record>
+
+   
+
+
+</odoo>

@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_catering_orders_list" model="ir.ui.view">
+        <field name="name">catering.orders.list</field>
+        <field name="model">catering.orders</field>
+        <field name="arch" type="xml">
+            <list default_order="id desc">
+                <field name="order_number" />
+                <field name="customer_id" widget="many2one_avatar_user" />
+                <field name="address" />
+                <field name="delivery_locaton" />
+                <field name="event_datetime" />
+                <field name="order_type" />
+                <field name="state" widget="badge" decoration-success="state=='completed'" decoration-info="state=='confirmed'" decoration-muted="state=='cancelled'" decoration-primary="state=='draft'" decoration-warning="state=='served'" />
+            </list>
+
+        </field>
+    </record>
+
+    <record id="view_catering_orders_form" model="ir.ui.view">
+        <field name="name">catering.orders.form</field>
+        <field name="model">catering.orders</field>
+        <field name="arch" type="xml">
+            <form string="Catering Order">
+                <header>
+
+                    <button name="button_done" string="Confirm" invisible="state != 'draft'" type="object" class="oe_stat_button"/>
+                    <button name="button_prep" string="Start Preperation" invisible="state != 'confirmed'" type="object" class="oe_stat_button"/>
+                    <button name="button_patch" string="Deliver" invisible="state != 'ready_to_dispatch'" type="object" class="oe_stat_button"/>
+                    <button name="button_deli" string="Mark As Served" invisible="state != 'delivered'" type="object" class="oe_stat_button"/>
+                    <button name="create_invoice" string="Create Invoice" invisible="state != 'served'" type="object" class="oe_stat_button" statusbar_visible="invoiced"/>
+                    <button name="button_serv" string="Complete" invisible="state != 'served'" type="object" class="oe_stat_button"/>
+                    <button name="button_return" string="Return To Draft" invisible="state not in ('completed','canceled')" type="object"/>
+                    <button name="button_cancel" string="Cancel" invisible="state in ('completed','canceled')" type="object"/>
+                    <button name="load_temp" string="Load Template" type="object" class="oe_stat_button" invisible="template_id==False"/>
+                    <button name="unlink_temp" string="Clear Template" type="object" class="oe_stat_button" invisible="template_id==False"/>
+                    <button name="record_delivery" class="oe_stat_button" string=" Record Return" type="object" invisible="state not in ('delivered','served','invoiced')"/>
+                    <button name="record_return" string="Return" invisible="state != 'delivered'" type="object" class="oe_stat_button" />
+
+                    <field name="state" widget="statusbar" statusbar_visible="draft,canceled,invoiced" />
+                </header>
+                <sheet>
+                    <div name="button_box" position="inside">
+                        <button class="oe_stat_button" type="object" icon="fa-file-text-o" name="action_smart_invoice" invisible="invoice_id == False" string="Invoice">
+                            <field name="invoice_id" widget="statinfo"/>
+                        </button>
+                        <!-- <button name="record_delivery" class="oe_stat_button" string=" Record Return" type="object" invisible="state not in ('delivered','served')"/> -->
+                        <button class="oe_stat_button" type="object" icon="fa-pencil-square-o" name="credit_note" invisible="credit_note_id == False" string="Credit Note">
+                            <field name="credit_note_id" widget="statinfo"/>
+                        </button>
+                        <button class="oe_stat_button" type="object" icon="fa-car" name="delivery_smart" invisible="picking_id == False" string="Delivery">
+                            <field name="picking_id" widget="statinfo"/>
+                        </button>
+                    </div>
+                    <field name="order_number" nolabel="1" style="font-size: 30px; font-weight: bold;" />
+
+                    <group>
+                        <group>
+                            <field name="customer_id" readonly="state in ('served','completed') "/>
+                            <field name="delivery_locaton" readonly="state in ('served','completed') " />
+                            <field name="event_datetime" readonly="state in ('served','completed') " />
+                            <field name="order_type" readonly="state in ('served','completed') " />
+                            <field name="template_id" readonly="state in ('delivered','served','completed') " />
+                        </group>
+
+                        <group string="Address">
+                            <field name="address" readonly="True" />
+                            <field name="email" />
+                            <field name="phone" />
+                            <field name="street" />
+                            <field name="zip" placeholder="zip" />
+                            <field name="city" />
+                            <field name="country_id" />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Order Line">
+                            <field name="order_line_id">
+                                <list editable="bottom">
+                                    <field name="product_id" />
+                                    <field name="guest_qty" readonly="buffet == False" />
+                                    <field name="unit_qty" readonly="buffet == True" />
+                                    <field name="price"/>
+                                    <field name="subtotal"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Delivery  Details">
+                            <group>
+                                <field name="vechicle_name" />
+                                <field name="driver_name" />
+                                <field name="driver_phone" />
+                            </group>
+
+                        </page>
+                        <page string="Delivered Items">
+                            <field name="deliver_line_ids">
+                                <list editable="bottom">
+                                    <field name="product_id"/>
+                                    <field name="delivered_qty" />
+                                    <field name="returned_qty"/>
+                                    <field name="missing_qty"/>
+                                </list>
+                            </field>
+
+                        </page>
+                        <page string="Delivered">
+                            <field name="stock_move_ids">
+                                <list editable="bottom">
+                                    <field name="product_id"/>
+                                    <field name="product_uom_qty" />
+                                    <field name="returned_qty"/>
+                                    <field name="missing_qty"/>
+                                </list>
+                            </field>
+
+                        </page>
+                    </notebook>
+
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_catering_orders" model="ir.actions.act_window">
+        <field name="name">Orders</field>
+        <field name="res_model">catering.orders</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_catering_orders_portal" model="ir.actions.act_window">
+        <field name="name">Custom Form</field>
+        <field name="res_model">catering.orders</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="catering.view_catering_orders_form"/>
+        <field name="target">new</field>
+
+    </record>
+   
+
+    <record id="catering_order_search" model="ir.ui.view">
+        <field name="name">catering.orders.search</field>
+        <field name="model">catering.orders</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="customer_id"/>
+                <field name="state"/>
+                <filter name="state" string="Completed Orders" domain="[('state', '=', 'completed')]"/>
+            </search>
+        </field>
+    </record>
+</odoo>
+
+
+

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="catering.report_catering">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <main>
+                    <t t-foreach="docs" t-as="catering">
+                        <div class="page">
+                            <h2>Order # <t t-esc="catering.order_number"/>
+                            </h2>
+                            <hr/>
+                            <p>
+                                <strong>Name:</strong>
+                                <t t-esc="catering.customer_id.name"/>
+                            </p>
+                            <p>
+                                <strong>Email:</strong>
+                                <t t-esc="catering.customer_id.email or 'N/A'"/>
+                            </p>
+                            <p>
+                                <strong>Event Date:</strong>
+                                <t t-esc="catering.event_datetime or 'N/A'"/>
+                            </p>
+                            <p>
+                                <strong>Status:</strong>
+                                <t t-out="catering.state or 'Draft'"/>
+                            </p>
+                            <p style="text-align: right;">
+                                <t t-esc="catering.customer_id.street or ''"/>
+                                <t t-esc="catering.customer_id.street2 or ''"/>
+                                <br/>
+                                <t t-esc="catering.customer_id.city or ''"/> 
+
+                                <t t-esc="catering.customer_id.zip or ''"/>
+                                <br/>
+                                <t t-esc="catering.customer_id.country_id.name or ''"/>
+                            </p>
+                        
+                        </div>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Guest Qty</th>
+                                    <th>Unit Qty</th>
+                                    <th>Price</th>
+                                    <th>SubTotal</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="orders" t-value="catering.mapped('order_line_id')"/>
+                                <tr t-foreach="orders" t-as="order">
+                                    <td>
+                                        <span t-field="order.product_id"/>
+                                    </td>
+                                    <td>
+                                        <span t-field="order.guest_qty"/>
+                                    </td>
+                                    <td>
+                                        <span t-field="order.unit_qty"/>
+                                    </td>
+                                    <td>
+                                        <span t-field="order.price"/>
+                                    </td>
+                                    <td>
+                                        <span t-field="order.subtotal"/>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </t>
+                </main>
+            </t>
+        </t>
+
+    </template>
+
+
+
+    
+
+
+
+
+</odoo>
+

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="data_catering_orders" model="ir.sequence">
+        <field name="name">Catering Order Numbers</field>
+        <field name="code">catering.data</field>
+        <field name="prefix">CO/</field>
+        <field name="padding">4</field>
+    </record>
+
+</odoo>

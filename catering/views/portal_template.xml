@@ -1,0 +1,212 @@
+<odoo>
+    <template id="portal_breadcrumbs_order" name="Portal layout : Orders" inherit_id="portal.portal_breadcrumbs">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li t-if="page_name == 'catering'" t-attf-class="breadcrumb-item #{'active ' if not catering else ''}">
+                <a href="/my/catering/">All Orders</a>
+            </li>
+            <li t-if="page_name == 'catering_order_form'" class="breadcrumb-item active">
+                <a href="/my/catering/">All Orders</a>
+            </li>
+            <li t-if="page_name == 'catering_order_form'" class="breadcrumb-item active">
+                <span t-out="order.order_number"/>
+            </li>
+            <li t-if="page_name == 'catering_order_create'" class="breadcrumb-item active">
+                <a href="/my/catering/">All Orders</a>
+            </li>
+
+        </xpath>
+    </template>
+
+    <template id="portal_catering_list_view" name="My Catering Orders">
+        <t t-call="portal.portal_layout">
+
+            <t t-if="not orders">
+                <p>There are currently no catering orders for your account.</p>
+            </t>
+            <a href='/my/catering/create' class="btn btn-primary">
+                Create
+            </a>
+            <t t-if="orders" t-call="portal.portal_table">
+                <thead>
+                    <tr class="active">
+                        <th>Order</th>
+                        <th class="text-end">Date</th>
+                        <th class="text-end">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <t t-foreach="orders" t-as="order">
+                        <tr>
+                            <td>
+                                <a t-attf-href="/my/catering/#{order.id}">
+                                    <t t-out="order.order_number"/>
+                                </a>
+                            </td>
+                            <td class="text-end">
+                                <span t-field="order.event_datetime" t-options='{"widget": "date"}'/>
+                            </td>
+                            <td class="text-end">
+                                <span class="badge rounded-pill text-bg-info" t-field="order.state"/>
+                            </td>
+                        </tr>
+                    </t>
+                </tbody>
+            </t>
+        </t>
+    </template>
+
+
+    <template id="portal_my_custom_order_form" name="My Custom Order Form">
+        <t t-call="portal.portal_layout">
+            <div class="container">
+                <h1>
+                    <p>Catering Order -  <span t-field="order.order_number"/>
+                    </p>
+
+                </h1>
+                <div class="row">
+                    <div class="col-md-8">
+                        <t t-if="order.customer_id">
+
+                            <h5>
+                                <img class="rounded object-fit-cover" t-att-src="image_data_uri(order.customer_id.avatar_128)" alt="Contact" width="50"/>
+
+                                <span t-field="order.customer_id"/>
+                            </h5>
+                            <div>
+                                <div t-field="order.customer_id" t-options='{"widget": "contact", "fields": ["phone", "email", "address"]}'/>
+                                <br></br>
+                            </div>
+                        </t>
+
+                        <p>Event Date: <span t-field="order.event_datetime"/>
+                        </p>
+                        <p>State: <span t-field="order.state"/>
+                        </p>
+                    </div>
+                </div>
+                <t t-if="order.order_line_id">
+
+                    <h4>Products</h4>
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Quantity</th>
+                                    <th>Price</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="order.order_line_id" t-as="line">
+                                    <tr>
+                                        <td>
+                                            <span t-field="line.product_id.name"/>
+                                        </td>
+                                        <td>
+                                            <t t-if="line.product_id.is_buffet">
+                                                <span t-out="line.guest_qty"/>
+                                            </t>
+                                            <t t-else="">
+                                                <span t-out="line.unit_qty"/>
+                                            </t>
+
+                                        </td>
+                                        <td>
+                                            <span t-out="line.price"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+
+                        </table>
+                    </div>
+                </t>
+                <t t-else="">
+                    <h4>
+                        <p>No products added for this order!! </p>
+                    </h4>
+
+                </t>
+
+                <hr>
+                </hr>
+                <h3>Chatter</h3>
+                <div >
+                    <t t-call="portal.message_thread">
+                        <t t-set="object" t-value="order"/>
+                    </t>
+                </div>
+
+                <!-- </t> -->
+
+            </div>
+        </t>
+    </template>
+
+
+
+
+    <template id="portal_custom_form" name="My Custom Form">
+        <t t-call="portal.portal_layout">
+            <div id="wrap" class="container ">
+                <h3 align="center"> Catering Order Form</h3>
+                <form action="/my/catering/new" method="POST">
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                    <div class="row">
+                        <div class="d-flex justify-content-end align-items-start gap-3 mb-4">
+                            <img class="rounded object-fit-cover" t-att-src="image_data_uri(order.avatar_128)" alt="Contact" width="50"/>
+                            <div class="d-flex flex-column justify-content-end">
+                                <h5 class="mb-0" t-out="order.name"/>
+                                <p class="mb-0 text-muted" t-out="order.company_name"/>
+                            </div>
+                        </div>
+                        <div class="col-3">
+                            <label for="delivery_locaton" class="form-label">Delivery Location</label>
+                            <input type="text" name="delivery_locaton" class="form-control" id="delivery_locaton" required="required"/>
+                            <br></br>
+                        </div>
+                        <div class="col-3">
+                            <label for="event_datetime" class="form-label">Event Date</label>
+                            <input type="datetime-local" name="event_datetime" class="form-control" id="event_datetime" required="required"/>
+                        </div>
+
+                        <div class="col-3">
+                            <label for="order_type" class="form-label">Order Type</label>
+                            <select name="order_type" class="form-select" id="order_type">
+                                <option value="buffet">Buffet</option>
+                                <option value="platter">Platter</option>
+                                <option value="individual_boxes">Individual Boxes</option>
+                                <option value="corporate_catering">Corporate Catering</option>
+                            </select>
+                            <br></br>
+
+                        </div>
+                        <div class="col-9">
+                            <label for="template_id" class="form-label">Quotation Template</label>
+
+                            <select name="template_id" id="template_id" class="form-control advanced-select">
+                                <t t-foreach="product" t-as="prod">
+                                    <option t-att-value="prod.id">
+                                        <t t-esc="prod.template_name"/>
+                                    </option>
+                                </t>
+                            </select>
+                            <br></br>
+
+                        </div>
+                        <div class="mt-3">
+                            <button type="submit" class="btn btn-primary">Submit Order</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </t>
+    </template>
+
+</odoo>
+
+
+
+
+

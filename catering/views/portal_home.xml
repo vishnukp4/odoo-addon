@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_home_catering" inherit_id="portal.portal_my_home" name="Catering Portal" customize_show="True">
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="inside">
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="title">Catering</t>
+                <t t-set="url" t-value="'/my/catering'"/>
+                <t t-set="placeholder_count" t-value="'portal_catering_count'"/>
+                <t t-set="show_count" t-value="True"/>
+                <t t-set="icon" t-value="'/catering/static/src/image/bill.svg'"/>
+            </t>
+        </xpath>
+    </template>
+</odoo>
+
+
+
+
+

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="catering.custom_catering">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <hr/>
+
+                <div class="page">
+
+                    <h2 style="color=red" align="center">
+                        Catering Orders
+                    </h2>
+                    <hr/>
+                    <div>
+                    </div>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Order Name</th>
+                                <th>Customer</th>
+                                <th>Event Date</th>
+                                <th>Delivery Location</th>
+                                <th>Custom</th>
+                            </tr>
+                        </thead>
+                        <t t-foreach="order" t-as="catering">
+
+                            <tbody>
+                                <td>
+                                    <span t-esc="catering.get('order_number')"/>
+                                </td>
+                                <td>
+
+                                    <t t-if="catering.get('customer_id')">
+                                        <span t-esc="catering.get('customer_id')[1]"/>
+                                    </t>
+
+                                </td>
+
+
+                                <td>
+                                    <span t-esc="catering.get('event_datetime')"/>
+                                </td>
+                                <td>
+                                    <span t-esc="catering.get('delivery_locaton') or 'N/A'" />
+                                </td>
+                                <td>
+                                    <span t-esc="data[customer_id]"/>
+                                </td>
+
+
+                            </tbody>
+                        </t>
+
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>
+
+
+

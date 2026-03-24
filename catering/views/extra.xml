@@ -1,0 +1,45 @@
+
+
+<div class="d-flex justify-content-start align-items-start gap-3 mb-4">
+                    <img class="rounded object-fit-cover" t-att-src="image_data_uri(order.avatar_128)" alt="Contact" width="50"/>
+                    <div class="d-flex flex-column justify-content-start">
+                        <h5 class="mb-0" t-out="order.name"/>
+                        <p class="mb-0 text-muted" t-out="order.company_name"/>
+                    </div>
+                    <ul class="list-unstyled mb-0 ps-2">
+                        <li>
+                            <i class="fa fa-user fa-fw me-2"/>
+                            <t t-out="order.name"/>
+
+                        </li>
+                        <li>
+                            <i class="fa fa-phone fa-fw me-2"/>
+                            <t t-out="order.phone"/>
+                        </li>
+                        <li>
+                            <i class="fa fa-1x fa-fw fa-envelope me-2"/>
+                            <t t-out="request.env.user.email"/>
+                        </li>
+                    </ul>
+                    <a role="button" href="/my/account" class="btn btn-link p-0 mt-3">
+                        <i class="fa fa-pencil"/>Edit information
+                    </a>
+                    <div name="portal_contact" class="o_my_contact mt-5" t-if="sales_user">
+                        <t t-call="portal.portal_contact"/>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+</odoo>
+
+
+
+
+
+
+
+
+
+

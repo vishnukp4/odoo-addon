@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_custom_report" model="ir.ui.view">
+        <field name="name">custom.report.view</field>
+        <field name="model">custom.report</field>
+        <field name="arch" type="xml">
+            <form string="Custom Report">
+                <group>
+                    <field name="customer_id" widget="many2many_tags"/>
+                    <field name="date_from"/>
+                    <field name="date_to"/>
+                </group>
+                <footer>
+                    <button string="Print Pdf" name="custom_create" type="object" class="btn-primary"/>
+                    <button string="Print xlsx" name="print_xlsx" type="object" class="btn-primary"/>
+                    <button string="Cancel" type="object" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="action_custom_report" model="ir.actions.act_window">
+        <field name="name">custom report</field>
+        <field name="res_model">custom.report</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_custom" name="Custom Report" parent="menu_report" action="action_custom_report"/>
+
+
+    <record id="custom_report" model="ir.actions.report">
+        <field name="name">Custom report</field>
+        <field name="model">catering.orders</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">catering.custom_catering</field>
+        <field name="report_file">catering.custom_catering</field>
+        <field name="binding_model_id" ref="model_catering_orders"/>
+        <field name="binding_type">report</field>
+    </record>
+
+
+</odoo>
+
+

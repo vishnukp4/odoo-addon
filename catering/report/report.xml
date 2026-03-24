@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="action_report" model="ir.actions.report">
+        <field name="name">Report</field>
+        <field name="model">catering.orders</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">catering.report_catering</field>
+        <field name="report_file">catering.report_catering</field>
+        <field name="binding_model_id" ref="model_catering_orders"/>
+        <field name="binding_type">report</field>
+    </record>
+
+   
+</odoo>

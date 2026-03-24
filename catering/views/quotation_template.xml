@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_quotation_list" model="ir.ui.view">
+        <field name="name">quotation.template.list</field>
+        <field name="model">quotation.template</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="template_name" />
+                <field name="event_type" />
+            </list>
+
+        </field>
+    </record>
+
+    <record id="view_quotation_form" model="ir.ui.view">
+        <field name="name">quotation.template.form</field>
+        <field name="model">quotation.template</field>
+        <field name="arch" type="xml">
+            <form string="quotation templates">
+                <sheet>
+                    <group>
+                        <field name="template_name" />
+                        <field name="event_type" />
+                    </group>
+                    <notebook>
+                        <page string="Quotation Template">
+                            <field name="template_line_ids">
+                                <list editable="bottom">
+                                    <field name="product_id" />
+                                    <field name="guest_qty" readonly="buffet == False"/>
+                                    <field name="unit_qty" readonly="buffet == True"/>
+                                    <field name="price"/>
+                                    <field name="subtotal"/>
+                                </list>
+                            </field>
+
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+
+            </form>
+        </field>
+    </record>
+
+
+    <record id="template_action_quotation_items" model="ir.actions.act_window">
+        <field name="name">Quotation Templates</field>
+        <field name="res_model">quotation.template</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="quotation_template" name="Quotation Templates" parent="menu_conf" action="template_action_quotation_items"/>
+
+
+</odoo>

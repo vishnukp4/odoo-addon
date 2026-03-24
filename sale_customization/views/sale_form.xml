@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_sale_custom_form" model="ir.ui.view">
+        <field name="name">sale.menu.form</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button class="oe_stat_button" name="smartbutton" type="object" icon="fa-file" string="Confirmed">
+                    <field name="sales_count" widget="statinfo" />
+                </button>
+
+            </div>
+            <xpath expr="//field[@name='payment_term_id']" position="after">
+                <field name="phone_number" placeholder="Phone" />
+                <field name="total_quantity" placeholder="Total" />
+                <field name="repeat_customer" string="Repeat Customeer" />
+            </xpath>
+
+
+
+        </field>
+    </record>
+
+    <record id="view_customer_form" model="ir.ui.view">
+        <field name="name">customer.form</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='category_id']" position="after">
+                <field name="block_customer" placeholder="Block Customer" />
+
+            </xpath>
+        </field>
+    </record>
+
+
+
+
+
+</odoo>

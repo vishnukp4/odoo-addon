@@ -1,0 +1,24 @@
+<odoo>
+    <menuitem id="menu_estate_root" name="Estate"/>
+
+    <menuitem id="menu_estate_property" name="Properties" parent="menu_estate_root" action="action_estate_property"/>
+
+
+    <menuitem id="menu_estate_property_others" name="Others" parent="menu_estate_root" action="action_estate_property_others"/>
+
+
+    <menuitem id="menu_estate_property_available" name="Available Properties" parent="menu_estate_property" action="action_estate_property_available"/>
+
+
+    <menuitem id="menu_estate_property_type" name="Propertys Types" parent="menu_estate_property_others" action="action_estate_property_type"/>
+
+
+
+    <menuitem id="menu_estate_property_tags" name="Propertys Tags" parent="menu_estate_property_others" action="action_estate_property_tags"/>
+
+
+
+
+
+
+</odoo>
